@@ -9,7 +9,7 @@
     $gold     = 'oklch(0.67 0.13 66)';
     $goldHov  = 'oklch(0.75 0.11 67)';
 @endphp
-<x-layout title="Daftar Harga — Admin BJN">
+<x-admin-layout title="Daftar Harga — Admin BJN">
     <div class="min-h-screen" style="background: {{ $bg }}; padding: 8rem 0 8rem;">
         <div class="max-w-6xl mx-auto px-6">
 
@@ -218,6 +218,6 @@
             </div>
         </div>
     </div>
-</x-layout>
+</x-admin-layout>
 
 

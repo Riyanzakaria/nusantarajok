@@ -43,6 +43,11 @@ class WebhookController extends Controller
             return response()->json(['message' => 'Order not found'], 404);
         }
 
+        // Guard: once paid, never downgrade status or overwrite paid_at on late/duplicate webhooks
+        if ($order->payment_status->isPaid()) {
+            return response()->json(['message' => 'OK']);
+        }
+
         // 2. Process Transaction Status
         if ($transactionStatus == 'capture') {
             if ($fraudStatus == 'accept') {

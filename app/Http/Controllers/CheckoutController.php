@@ -13,6 +13,7 @@ use App\Services\OrderService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class CheckoutController extends Controller
 {
@@ -22,7 +23,7 @@ class CheckoutController extends Controller
     ) {}
 
     /**
-     * Show the checkout form (to be implemented with real views later)
+     * Show the checkout form
      */
     public function create(Request $request)
     {
@@ -47,11 +48,17 @@ class CheckoutController extends Controller
             'customer_name'        => 'required|string|max:255',
             'customer_wa'          => 'required|string|max:20',
             'customer_email'       => 'nullable|email|max:255',
-            'shipping_province'    => 'required|string',
+            'shipping_province'    => [
+                'required',
+                'string',
+                Rule::exists('shipping_rates', 'province_name')->where('is_active', true),
+            ],
             'shipping_city'        => 'required|string',
             'shipping_address'     => 'required|string',
             'shipping_postal_code' => 'nullable|string|max:10',
             'notes'                => 'nullable|string|max:500',
+        ], [
+            'shipping_province.exists' => 'Provinsi pengiriman tidak tersedia atau belum aktif.',
         ]);
 
         try {
@@ -64,8 +71,6 @@ class CheckoutController extends Controller
             if ($snapToken) {
                 $order->update(['midtrans_snap_token' => $snapToken]);
             } else {
-                // If token generation fails, we still created the order, but we can't show payment modal.
-                // We could redirect to an error page or a fallback payment method (e.g. manual transfer via WA)
                 Log::error("Failed to generate snap token for order: {$order->invoice_number}");
             }
 

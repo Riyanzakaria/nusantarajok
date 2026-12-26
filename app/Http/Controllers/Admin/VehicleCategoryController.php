@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\VehicleCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class VehicleCategoryController extends Controller
 {
@@ -17,17 +18,49 @@ class VehicleCategoryController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|max:255|unique:vehicle_categories,name',
+        $normalizedName = $this->normalizeName((string) $request->input('name', ''));
+        $request->merge(['name' => $normalizedName]);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:vehicle_categories,name'],
+        ], [
+            'name.required' => 'Nama kategori kendaraan wajib diisi.',
+            'name.unique'   => 'Nama kategori kendaraan sudah digunakan.',
         ]);
 
         VehicleCategory::create([
-            'name' => $request->name,
-            'slug' => Str::slug($request->name),
+            'name' => $validated['name'],
+            'slug' => Str::slug($validated['name']),
         ]);
 
         return redirect()->route('admin.vehicle-categories.index')
-            ->with('success', 'Kategori Kendaraan berhasil ditambahkan.');
+            ->with('success', 'Kategori kendaraan berhasil ditambahkan.');
+    }
+
+    public function update(Request $request, VehicleCategory $vehicleCategory)
+    {
+        $normalizedName = $this->normalizeName((string) $request->input('name', ''));
+        $request->merge(['name' => $normalizedName]);
+
+        $validated = $request->validate([
+            'name' => [
+                'required',
+                'string',
+                'max:255',
+                Rule::unique('vehicle_categories', 'name')->ignore($vehicleCategory->id),
+            ],
+        ], [
+            'name.required' => 'Nama kategori kendaraan wajib diisi.',
+            'name.unique'   => 'Nama kategori kendaraan sudah digunakan kategori lain.',
+        ]);
+
+        $vehicleCategory->update([
+            'name' => $validated['name'],
+            'slug' => Str::slug($validated['name']),
+        ]);
+
+        return redirect()->route('admin.vehicle-categories.index')
+            ->with('success', 'Kategori kendaraan berhasil diperbarui.');
     }
 
     public function destroy(VehicleCategory $vehicleCategory)
@@ -39,6 +72,11 @@ class VehicleCategoryController extends Controller
         $vehicleCategory->delete();
 
         return redirect()->route('admin.vehicle-categories.index')
-            ->with('success', 'Kategori Kendaraan berhasil dihapus.');
+            ->with('success', 'Kategori kendaraan berhasil dihapus.');
+    }
+
+    private function normalizeName(string $name): string
+    {
+        return trim((string) preg_replace('/\s+/', ' ', $name));
     }
 }

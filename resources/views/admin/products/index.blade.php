@@ -1,4 +1,4 @@
-<x-layout title="Master Produk E-Commerce — Nusantara Jok">
+<x-admin-layout title="Master Produk E-Commerce — Nusantara Jok">
 @php
     $bg     = 'oklch(0.12 0.018 55)';
     $surface= 'oklch(0.155 0.022 55)';
@@ -123,4 +123,4 @@
 
     </div>
 </div>
-</x-layout>
+</x-admin-layout>
