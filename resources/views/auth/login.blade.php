@@ -1,5 +1,7 @@
 <x-layout title="Login — Nusantara Jok">
-    <div class="max-w-md mx-auto px-4 py-16 relative">
+    <x-slot:hideWaButton>true</x-slot:hideWaButton>
+    <x-slot:hideFooter>true</x-slot:hideFooter>
+    <div class="max-w-md mx-auto px-4 pt-32 pb-16 relative">
         <div class="absolute top-0 right-0 w-[30rem] h-[30rem] bg-accent-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
         
         <div class="relative z-10">

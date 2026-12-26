@@ -9,8 +9,10 @@
     $gold     = 'oklch(0.67 0.13 66)';
     $goldHov  = 'oklch(0.75 0.11 67)';
 @endphp
-<x-layout title="Kategori Kendaraan — Admin BJN">
-    <div class="min-h-screen" style="background: {{ $bg }}; padding: 8rem 0 8rem;">
+<x-admin-layout title="Kategori Kendaraan — Admin BJN">
+    <div class="min-h-screen" style="background: {{ $bg }}; padding: 6rem 0 6rem;"
+         x-data="{ editOpen: false, editId: null, editName: '', openEdit(id, name) { this.editId = id; this.editName = name; this.editOpen = true; } }"
+         @keydown.escape.window="editOpen = false">
         <div class="max-w-6xl mx-auto px-6">
 
             {{-- Header --}}
@@ -30,7 +32,7 @@
                 </a>
             </div>
 
-            {{-- Flash message --}}
+            {{-- Flash messages --}}
             @if(session('success'))
                 <div class="mb-8 flex items-center gap-3 px-5 py-4 font-sans text-sm"
                      style="background: oklch(0.62 0.14 155 / 0.08); border: 1px solid oklch(0.62 0.14 155 / 0.30); color: oklch(0.62 0.14 155);">
@@ -41,9 +43,17 @@
 
             @if(session('error'))
                 <div class="mb-8 flex items-center gap-3 px-5 py-4 font-sans text-sm"
-                     style="background: oklch(0.60 0.20 25 / 0.08); border: 1px solid oklch(0.60 0.20 25 / 0.30); color: oklch(0.60 0.20 25);">
+                     style="background: oklch(0.60 0.20 25 / 0.08); border: 1px solid oklch(0.60 0.20 25 / 0.30); color: oklch(0.75 0.18 25);">
                     <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                     {{ session('error') }}
+                </div>
+            @endif
+
+            @if($errors->any())
+                <div class="mb-8 flex items-center gap-3 px-5 py-4 font-sans text-sm"
+                     style="background: oklch(0.60 0.20 25 / 0.08); border: 1px solid oklch(0.60 0.20 25 / 0.30); color: oklch(0.75 0.18 25);">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                    {{ $errors->first() }}
                 </div>
             @endif
 
@@ -51,7 +61,7 @@
 
                 {{-- Form panel --}}
                 <div class="lg:col-span-4">
-                    <div style="background: {{ $bgCard }}; border: 1px solid {{ $border }}; padding: 2rem; position: sticky; top: 7rem;">
+                    <div style="background: {{ $bgCard }}; border: 1px solid {{ $border }}; padding: 2rem; position: sticky; top: 6rem;">
                         <h2 class="font-sans font-700 mb-6" style="font-size: 0.875rem; text-transform: uppercase; letter-spacing: 0.12em; color: {{ $inkMute }};">
                             Tambah Kategori
                         </h2>
@@ -89,27 +99,37 @@
                     <div style="background: {{ $bgCard }}; border: 1px solid {{ $border }}; overflow: hidden;">
                         {{-- Table header --}}
                         <div class="grid grid-cols-12 gap-px" style="background: {{ $border }};">
-                            <div class="col-span-5 px-5 py-3 font-sans text-xs uppercase tracking-[0.12em]" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Nama</div>
-                            <div class="col-span-5 px-5 py-3 font-sans text-xs uppercase tracking-[0.12em] hidden sm:block" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Slug</div>
-                            <div class="col-span-2 px-5 py-3 font-sans text-xs uppercase tracking-[0.12em] text-right" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Aksi</div>
+                            <div class="col-span-7 sm:col-span-5 min-w-0 px-4 sm:px-5 py-3 font-sans text-xs uppercase tracking-[0.12em] break-words" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Nama</div>
+                            <div class="col-span-4 min-w-0 px-4 sm:px-5 py-3 font-sans text-xs uppercase tracking-[0.12em] truncate hidden sm:block" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Slug</div>
+                            <div class="col-span-5 sm:col-span-3 min-w-0 px-4 sm:px-5 py-3 font-sans text-xs uppercase tracking-[0.12em] text-right" style="background: {{ $bgCard }}; color: {{ $inkMute }};">Aksi</div>
                         </div>
 
                         {{-- Rows --}}
                         @forelse($categories as $category)
                             <div class="grid grid-cols-12 gap-px" style="background: {{ $border }}; border-top: 1px solid {{ $border }};">
-                                <div class="col-span-5 px-5 py-4 font-sans font-700 text-sm" style="background: {{ $bgCard }}; color: {{ $inkPri }};">{{ $category->name }}</div>
-                                <div class="col-span-5 px-5 py-4 font-mono text-xs hidden sm:block" style="background: {{ $bgCard }}; color: {{ $inkMute }};">{{ $category->slug }}</div>
-                                <div class="col-span-2 px-5 py-4 text-right" style="background: {{ $bgCard }};">
-                                    <form action="{{ route('admin.vehicle-categories.destroy', $category) }}" method="POST"
-                                          onsubmit="return confirm('Hapus kategori ini? Pastikan tidak ada data pricelist yang menggunakannya.');">
-                                        @csrf @method('DELETE')
-                                        <button type="submit"
-                                                class="font-sans text-xs font-700 uppercase tracking-wider transition-colors duration-200"
-                                                style="color: oklch(0.60 0.20 25);"
-                                                onmouseover="this.style.color='oklch(0.70 0.22 25)'"
-                                                onmouseout="this.style.color='oklch(0.60 0.20 25)'"
-                                        >Hapus</button>
-                                    </form>
+                                <div class="col-span-7 sm:col-span-5 min-w-0 px-4 sm:px-5 py-4 font-sans font-700 text-sm break-words" style="background: {{ $bgCard }}; color: {{ $inkPri }};">{{ $category->name }}</div>
+                                <div class="col-span-4 min-w-0 px-4 sm:px-5 py-4 font-mono text-xs truncate hidden sm:block" title="{{ $category->slug }}" style="background: {{ $bgCard }}; color: {{ $inkMute }};">{{ $category->slug }}</div>
+                                <div class="col-span-5 sm:col-span-3 min-w-0 px-4 sm:px-5 py-4 text-right" style="background: {{ $bgCard }};">
+                                    <div class="inline-flex items-center justify-end gap-3">
+                                        <button type="button"
+                                                @click="openEdit({{ $category->id }}, @js($category->name))"
+                                                class="font-sans text-xs font-700 uppercase tracking-wider whitespace-nowrap transition-colors duration-200"
+                                                style="color: {{ $gold }};"
+                                                onmouseover="this.style.color='{{ $goldHov }}'"
+                                                onmouseout="this.style.color='{{ $gold }}'">
+                                            Edit
+                                        </button>
+                                        <form action="{{ route('admin.vehicle-categories.destroy', $category) }}" method="POST"
+                                              onsubmit="return confirm('Hapus kategori ini? Pastikan tidak ada data pricelist yang menggunakannya.');" class="inline">
+                                            @csrf @method('DELETE')
+                                            <button type="submit"
+                                                    class="font-sans text-xs font-700 uppercase tracking-wider whitespace-nowrap transition-colors duration-200"
+                                                    style="color: oklch(0.60 0.20 25);"
+                                                    onmouseover="this.style.color='oklch(0.70 0.22 25)'"
+                                                    onmouseout="this.style.color='oklch(0.60 0.20 25)'"
+                                            >Hapus</button>
+                                        </form>
+                                    </div>
                                 </div>
                             </div>
                         @empty
@@ -124,5 +144,40 @@
 
             </div>
         </div>
+
+        {{-- Modal Edit Kategori Kendaraan --}}
+        <div x-show="editOpen" x-cloak class="fixed inset-0 z-[300] flex items-center justify-center p-4">
+            <div class="absolute inset-0" style="background: oklch(0.08 0.01 55 / 0.85);" @click="editOpen = false"></div>
+            <div class="relative w-full max-w-md p-6" style="background: {{ $bgCard }}; border: 1px solid {{ $border }};">
+                <div class="flex items-center justify-between pb-4 mb-5" style="border-bottom: 1px solid {{ $border }};">
+                    <h3 class="font-display font-700 text-lg" style="color: {{ $inkPri }};">Edit Kategori Kendaraan</h3>
+                    <button type="button" @click="editOpen = false" class="p-1" style="color: {{ $inkMute }};" aria-label="Tutup modal edit">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+                <form :action="`{{ url('/admin/vehicle-categories') }}/${editId}`" method="POST" class="flex flex-col gap-4">
+                    @csrf
+                    @method('PUT')
+                    <div>
+                        <label class="block font-sans text-xs uppercase tracking-wider mb-2" style="color: {{ $inkMute }};">Kapasitas Baris/Jenis</label>
+                        <input type="text" name="name" x-model="editName" required maxlength="255"
+                               class="w-full font-sans text-sm px-4 py-3 outline-none"
+                               style="background: {{ $bg }}; border: 1px solid {{ $border }}; color: {{ $inkPri }};">
+                    </div>
+                    <div class="flex items-center justify-end gap-3 pt-2">
+                        <button type="button" @click="editOpen = false"
+                                class="px-4 py-2.5 font-sans text-xs font-700 uppercase tracking-wider"
+                                style="color: {{ $inkSec }}; border: 1px solid {{ $border }};">
+                            Batal
+                        </button>
+                        <button type="submit"
+                                class="px-5 py-2.5 font-sans text-xs font-700 uppercase tracking-wider"
+                                style="background: {{ $gold }}; color: {{ $bg }};">
+                            Simpan Perubahan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
     </div>
-</x-layout>
+</x-admin-layout>

@@ -1,4 +1,4 @@
-<x-layout title="Master Tarif Ongkir — Nusantara Jok">
+<x-admin-layout title="Master Tarif Ongkir — Nusantara Jok">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-10" x-data="rateModal()" style="color: oklch(0.93 0.012 75);">
 
     <div class="flex items-center justify-between mb-8">
@@ -136,4 +136,4 @@ document.addEventListener('alpine:init', () => {
 });
 </script>
 @endpush
-</x-layout>
+</x-admin-layout>

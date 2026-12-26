@@ -9,7 +9,7 @@
     $goldH  = 'oklch(0.75 0.11 67)';
     $red    = 'oklch(0.65 0.22 25)';
 @endphp
-<x-layout title="Edit Produk: {{ $product->name }} — Admin BJN">
+<x-admin-layout title="Edit Produk: {{ $product->name }} — Admin BJN">
 <div class="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8" style="background: {{ $bg }}; color: {{ $inkPri }};">
     <div class="max-w-2xl mx-auto">
 
@@ -222,4 +222,4 @@ function toggleGalleryDelete(checkbox, imgId) {
 }
 </script>
 @endpush
-</x-layout>
+</x-admin-layout>

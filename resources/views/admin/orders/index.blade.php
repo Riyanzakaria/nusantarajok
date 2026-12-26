@@ -11,7 +11,7 @@
     $orange   = 'oklch(0.72 0.14 80)';
     $red      = 'oklch(0.65 0.22 25)';
 @endphp
-<x-layout title="Manajemen Pesanan — Admin BJN">
+<x-admin-layout title="Manajemen Pesanan — Admin BJN">
     <div class="min-h-screen" style="background: {{ $bg }}; padding: 7rem 0 8rem;">
         <div class="max-w-7xl mx-auto px-6">
 
@@ -160,4 +160,4 @@
 
         </div>
     </div>
-</x-layout>
+</x-admin-layout>

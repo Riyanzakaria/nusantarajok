@@ -7,7 +7,7 @@
     $gold   = 'oklch(0.67 0.13 66)';
     $goldH  = 'oklch(0.75 0.11 67)';
 @endphp
-<x-layout title="Tambah Produk — Admin BJN">
+<x-admin-layout title="Tambah Produk — Admin BJN">
 <div class="min-h-screen pt-32 pb-24 px-4 sm:px-6 lg:px-8" style="background: {{ $bg }}; color: {{ $inkPri }};">
     <div class="max-w-2xl mx-auto">
 
@@ -142,4 +142,4 @@ function previewGallery(input) {
 }
 </script>
 @endpush
-</x-layout>
+</x-admin-layout>

@@ -1,4 +1,4 @@
-<x-layout title="Dashboard — Nusantara Jok">
+<x-admin-layout title="Dashboard — Nusantara Jok">
 <div
     class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-10"
     x-data="orderModal()"
@@ -166,6 +166,7 @@
                     >{{ $y }}</option>
                 @endforeach
             </select>
+            @if(Auth::user()->isAdmin())
             <a
                 href="{{ route('dashboard.work-orders.history') }}"
                 class="flex items-center gap-1.5 px-4 py-2 font-sans font-700 text-sm transition-all duration-200"
@@ -176,6 +177,7 @@
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                 Riwayat
             </a>
+            @endif
         </form>
     </div>
 
@@ -197,7 +199,7 @@
         ];
     @endphp
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         @foreach($kanbanColumns as $status => $orders)
             @php
                 $dotColor = $dotColors[$statusColors[$status]] ?? $dotColors['slate'];
@@ -212,7 +214,7 @@
 
                 {{-- Cards container --}}
                 <div
-                    class="flex flex-col gap-2.5 min-h-[100px] p-2.5"
+                    class="grid grid-cols-1 xl:grid-cols-2 gap-3 min-h-[120px] p-3 content-start"
                     style="background: oklch(0.155 0.022 55); border: 1px solid oklch(0.22 0.02 55);"
                 >
                     @forelse($orders as $order)
@@ -275,8 +277,8 @@
                             @endif
                         </div>
                     @empty
-                        <div class="flex items-center justify-center py-6">
-                            <p class="font-sans text-xs italic" style="color: oklch(0.35 0.015 60);">Kosong</p>
+                        <div class="xl:col-span-2 flex items-center justify-center py-8 px-4 text-center">
+                            <p class="font-sans text-xs" style="color: oklch(0.50 0.020 62);">Belum ada pesanan di tahap {{ strtolower($statusLabels[$status]) }}.</p>
                         </div>
                     @endforelse
                 </div>
@@ -488,6 +490,6 @@ document.addEventListener('alpine:init', () => {
 });
 </script>
 @endpush
-</x-layout>
+</x-admin-layout>
 
 

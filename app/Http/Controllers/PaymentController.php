@@ -16,9 +16,9 @@ class PaymentController extends Controller
     {
         $order = Order::with(['product', 'carVariant'])->findOrFail($id);
 
-        // If order is already paid, redirect to success/tracking page
+        // If order is already paid, redirect to registered tracker route
         if ($order->payment_status->isPaid()) {
-            return redirect()->route('tracking.show', $order->invoice_number)
+            return redirect()->route('tracker.index', ['q' => $order->invoice_number])
                 ->with('success', 'Pembayaran berhasil, pesanan sedang diproses.');
         }
 
@@ -31,14 +31,14 @@ class PaymentController extends Controller
     public function regenerate(string $id, \App\Services\MidtransService $midtransService)
     {
         $order = Order::findOrFail($id);
-        
+
         if ($order->payment_status->isPaid()) {
             return back()->with('error', 'Pesanan sudah dibayar.');
         }
 
         // Generate a new token by appending -RETRY- to the order ID so Midtrans sees it as a new transaction request
         $midtransOrderId = $order->invoice_number . '-RETRY-' . strtoupper(\Illuminate\Support\Str::random(5));
-        
+
         $snapToken = $midtransService->createSnapToken($order, $midtransOrderId);
 
         if ($snapToken) {

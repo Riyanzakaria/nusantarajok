@@ -210,6 +210,7 @@
     {{-- ═══════════════════════════════════════════
          FOOTER — Artisan workshop
     ═══════════════════════════════════════════ --}}
+    @if(empty($hideFooter))
     <footer style="border-top: 1px solid oklch(0.22 0.02 55); background: oklch(0.10 0.015 55);">
 
         {{-- Stitch divider --}}
@@ -304,6 +305,7 @@
             </div>
         </div>
     </footer>
+    @endif
 
     @stack('scripts')
 
